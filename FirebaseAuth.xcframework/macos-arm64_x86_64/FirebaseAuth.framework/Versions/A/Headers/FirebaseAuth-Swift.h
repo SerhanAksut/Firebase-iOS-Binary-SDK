@@ -1551,26 +1551,29 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 ///
 /// \param idToken The IDToken associated with the Auth credential being created.
 ///
-/// \param rawNonce The raw nonce associated with the Auth credential being created.
+/// \param rawNonce The raw nonce associated with the Auth credential being created,
+/// if available.
 ///
-/// \param accessToken The access token associated with the Auth credential be created.
+/// \param accessToken The access token associated with the Auth credential being created,
+/// if available.
 ///
 ///
 /// returns:
 /// An AuthCredential for the specified provider ID, ID token and access token.
-+ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nonnull)rawNonce accessToken:(NSString * _Nonnull)accessToken SWIFT_WARN_UNUSED_RESULT;
++ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nullable)rawNonce accessToken:(NSString * _Nullable)accessToken SWIFT_WARN_UNUSED_RESULT;
 /// Creates an <code>AuthCredential</code> for that OAuth 2 provider identified by providerID using
 /// an ID token and raw nonce.
 /// \param providerID The provider ID associated with the Auth credential being created.
 ///
 /// \param idToken The IDToken associated with the Auth credential being created.
 ///
-/// \param rawNonce The raw nonce associated with the Auth credential being created.
+/// \param rawNonce The raw nonce associated with the Auth credential being created,
+/// if available.
 ///
 ///
 /// returns:
 /// An AuthCredential.
-+ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nonnull)rawNonce SWIFT_WARN_UNUSED_RESULT;
++ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nullable)rawNonce SWIFT_WARN_UNUSED_RESULT;
 /// Creates an <code>AuthCredential</code> for the Sign in with Apple OAuth 2 provider identified by ID
 /// token, raw nonce, and full name.This method is specific to the Sign in with Apple OAuth 2
 /// provider as this provider requires the full name to be passed explicitly.
@@ -1719,6 +1722,18 @@ SWIFT_CLASS_NAMED("TOTPSecret")
 /// See more details
 /// <a href="https://developer.apple.com/documentation/authenticationservices/securing_logins_with_icloud_keychain_verification_codes">here</a>
 - (void)openInOTPAppWithQRCodeURL:(NSString * _Nonnull)qrCodeURL;
+/// The hashing algorithm used to generate the one-time passwords, for example <code>"SHA1"</code>, or
+/// <code>nil</code> if the server didn’t return one.
+@property (nonatomic, readonly, copy) NSString * _Nullable hashingAlgorithm;
+/// The number of digits in each one-time password, or <code>0</code> if the server didn’t return it.
+@property (nonatomic, readonly) NSInteger codeLength;
+/// The interval, in seconds, after which the one-time password changes, or <code>0</code> if the server
+/// didn’t return it.
+@property (nonatomic, readonly) NSInteger codeIntervalSeconds;
+/// The time by which enrollment must be completed with a one-time password, or <code>nil</code> if the
+/// server didn’t return one or it couldn’t be parsed.
+/// This can be used to show a countdown of when to enter the one-time password.
+@property (nonatomic, readonly, copy) NSDate * _Nullable enrollmentCompletionDeadline;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
@@ -3701,26 +3716,29 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 ///
 /// \param idToken The IDToken associated with the Auth credential being created.
 ///
-/// \param rawNonce The raw nonce associated with the Auth credential being created.
+/// \param rawNonce The raw nonce associated with the Auth credential being created,
+/// if available.
 ///
-/// \param accessToken The access token associated with the Auth credential be created.
+/// \param accessToken The access token associated with the Auth credential being created,
+/// if available.
 ///
 ///
 /// returns:
 /// An AuthCredential for the specified provider ID, ID token and access token.
-+ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nonnull)rawNonce accessToken:(NSString * _Nonnull)accessToken SWIFT_WARN_UNUSED_RESULT;
++ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nullable)rawNonce accessToken:(NSString * _Nullable)accessToken SWIFT_WARN_UNUSED_RESULT;
 /// Creates an <code>AuthCredential</code> for that OAuth 2 provider identified by providerID using
 /// an ID token and raw nonce.
 /// \param providerID The provider ID associated with the Auth credential being created.
 ///
 /// \param idToken The IDToken associated with the Auth credential being created.
 ///
-/// \param rawNonce The raw nonce associated with the Auth credential being created.
+/// \param rawNonce The raw nonce associated with the Auth credential being created,
+/// if available.
 ///
 ///
 /// returns:
 /// An AuthCredential.
-+ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nonnull)rawNonce SWIFT_WARN_UNUSED_RESULT;
++ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nullable)rawNonce SWIFT_WARN_UNUSED_RESULT;
 /// Creates an <code>AuthCredential</code> for the Sign in with Apple OAuth 2 provider identified by ID
 /// token, raw nonce, and full name.This method is specific to the Sign in with Apple OAuth 2
 /// provider as this provider requires the full name to be passed explicitly.
@@ -3869,6 +3887,18 @@ SWIFT_CLASS_NAMED("TOTPSecret")
 /// See more details
 /// <a href="https://developer.apple.com/documentation/authenticationservices/securing_logins_with_icloud_keychain_verification_codes">here</a>
 - (void)openInOTPAppWithQRCodeURL:(NSString * _Nonnull)qrCodeURL;
+/// The hashing algorithm used to generate the one-time passwords, for example <code>"SHA1"</code>, or
+/// <code>nil</code> if the server didn’t return one.
+@property (nonatomic, readonly, copy) NSString * _Nullable hashingAlgorithm;
+/// The number of digits in each one-time password, or <code>0</code> if the server didn’t return it.
+@property (nonatomic, readonly) NSInteger codeLength;
+/// The interval, in seconds, after which the one-time password changes, or <code>0</code> if the server
+/// didn’t return it.
+@property (nonatomic, readonly) NSInteger codeIntervalSeconds;
+/// The time by which enrollment must be completed with a one-time password, or <code>nil</code> if the
+/// server didn’t return one or it couldn’t be parsed.
+/// This can be used to show a countdown of when to enter the one-time password.
+@property (nonatomic, readonly, copy) NSDate * _Nullable enrollmentCompletionDeadline;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end

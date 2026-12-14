@@ -676,10 +676,14 @@ extension FirebaseAuth.MultiFactorInfo : Foundation.NSSecureCoding {
   @available(swift 1000.0)
   @objc(credentialWithProviderID:accessToken:) public static func credential(withProviderID providerID: Swift.String, accessToken: Swift.String) -> FirebaseAuth.OAuthCredential
   public static func credential(providerID: FirebaseAuth.AuthProviderID, accessToken: Swift.String) -> FirebaseAuth.OAuthCredential
+  #if compiler(>=5.3) && $NonescapableTypes
   @available(swift 1000.0)
-  @objc(credentialWithProviderID:IDToken:rawNonce:accessToken:) public static func credential(withProviderID providerID: Swift.String, idToken: Swift.String, rawNonce: Swift.String, accessToken: Swift.String) -> FirebaseAuth.OAuthCredential
+  @objc(credentialWithProviderID:IDToken:rawNonce:accessToken:) public static func credential(withProviderID providerID: Swift.String, idToken: Swift.String, rawNonce: Swift.String?, accessToken: Swift.String?) -> FirebaseAuth.OAuthCredential
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @available(swift 1000.0)
-  @objc(credentialWithProviderID:IDToken:rawNonce:) public static func credential(withProviderID providerID: Swift.String, idToken: Swift.String, rawNonce: Swift.String) -> FirebaseAuth.OAuthCredential
+  @objc(credentialWithProviderID:IDToken:rawNonce:) public static func credential(withProviderID providerID: Swift.String, idToken: Swift.String, rawNonce: Swift.String?) -> FirebaseAuth.OAuthCredential
+  #endif
   #if compiler(>=5.3) && $NonescapableTypes
   public static func credential(providerID: FirebaseAuth.AuthProviderID, idToken: Swift.String, rawNonce: Swift.String, accessToken: Swift.String? = nil) -> FirebaseAuth.OAuthCredential
   #endif
@@ -765,6 +769,10 @@ extension FirebaseAuth.MultiFactorInfo : Foundation.NSSecureCoding {
   @objc open func sharedSecretKey() -> Swift.String
   @objc(generateQRCodeURLWithAccountName:issuer:) open func generateQRCodeURL(withAccountName accountName: Swift.String, issuer: Swift.String) -> Swift.String
   @_Concurrency.MainActor @objc(openInOTPAppWithQRCodeURL:) open func openInOTPApp(withQRCodeURL qrCodeURL: Swift.String)
+  @objc final public let hashingAlgorithm: Swift.String?
+  @objc final public let codeLength: Swift.Int
+  @objc final public let codeIntervalSeconds: Swift.Int
+  @objc final public let enrollmentCompletionDeadline: Foundation.Date?
   @objc deinit
 }
 @_inheritsConvenienceInitializers @objc(FIRTwitterAuthProvider) open class TwitterAuthProvider : ObjectiveC.NSObject {

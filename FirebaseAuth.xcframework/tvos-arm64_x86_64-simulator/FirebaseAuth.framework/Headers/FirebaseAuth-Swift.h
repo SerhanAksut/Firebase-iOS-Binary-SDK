@@ -1468,26 +1468,29 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 ///
 /// \param idToken The IDToken associated with the Auth credential being created.
 ///
-/// \param rawNonce The raw nonce associated with the Auth credential being created.
+/// \param rawNonce The raw nonce associated with the Auth credential being created,
+/// if available.
 ///
-/// \param accessToken The access token associated with the Auth credential be created.
+/// \param accessToken The access token associated with the Auth credential being created,
+/// if available.
 ///
 ///
 /// returns:
 /// An AuthCredential for the specified provider ID, ID token and access token.
-+ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nonnull)rawNonce accessToken:(NSString * _Nonnull)accessToken SWIFT_WARN_UNUSED_RESULT;
++ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nullable)rawNonce accessToken:(NSString * _Nullable)accessToken SWIFT_WARN_UNUSED_RESULT;
 /// Creates an <code>AuthCredential</code> for that OAuth 2 provider identified by providerID using
 /// an ID token and raw nonce.
 /// \param providerID The provider ID associated with the Auth credential being created.
 ///
 /// \param idToken The IDToken associated with the Auth credential being created.
 ///
-/// \param rawNonce The raw nonce associated with the Auth credential being created.
+/// \param rawNonce The raw nonce associated with the Auth credential being created,
+/// if available.
 ///
 ///
 /// returns:
 /// An AuthCredential.
-+ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nonnull)rawNonce SWIFT_WARN_UNUSED_RESULT;
++ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nullable)rawNonce SWIFT_WARN_UNUSED_RESULT;
 /// Creates an <code>AuthCredential</code> for the Sign in with Apple OAuth 2 provider identified by ID
 /// token, raw nonce, and full name.This method is specific to the Sign in with Apple OAuth 2
 /// provider as this provider requires the full name to be passed explicitly.
@@ -3420,26 +3423,29 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 ///
 /// \param idToken The IDToken associated with the Auth credential being created.
 ///
-/// \param rawNonce The raw nonce associated with the Auth credential being created.
+/// \param rawNonce The raw nonce associated with the Auth credential being created,
+/// if available.
 ///
-/// \param accessToken The access token associated with the Auth credential be created.
+/// \param accessToken The access token associated with the Auth credential being created,
+/// if available.
 ///
 ///
 /// returns:
 /// An AuthCredential for the specified provider ID, ID token and access token.
-+ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nonnull)rawNonce accessToken:(NSString * _Nonnull)accessToken SWIFT_WARN_UNUSED_RESULT;
++ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nullable)rawNonce accessToken:(NSString * _Nullable)accessToken SWIFT_WARN_UNUSED_RESULT;
 /// Creates an <code>AuthCredential</code> for that OAuth 2 provider identified by providerID using
 /// an ID token and raw nonce.
 /// \param providerID The provider ID associated with the Auth credential being created.
 ///
 /// \param idToken The IDToken associated with the Auth credential being created.
 ///
-/// \param rawNonce The raw nonce associated with the Auth credential being created.
+/// \param rawNonce The raw nonce associated with the Auth credential being created,
+/// if available.
 ///
 ///
 /// returns:
 /// An AuthCredential.
-+ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nonnull)rawNonce SWIFT_WARN_UNUSED_RESULT;
++ (FIROAuthCredential * _Nonnull)credentialWithProviderID:(NSString * _Nonnull)providerID IDToken:(NSString * _Nonnull)idToken rawNonce:(NSString * _Nullable)rawNonce SWIFT_WARN_UNUSED_RESULT;
 /// Creates an <code>AuthCredential</code> for the Sign in with Apple OAuth 2 provider identified by ID
 /// token, raw nonce, and full name.This method is specific to the Sign in with Apple OAuth 2
 /// provider as this provider requires the full name to be passed explicitly.
