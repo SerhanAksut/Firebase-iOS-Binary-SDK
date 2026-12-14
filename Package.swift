@@ -99,7 +99,7 @@ let package = Package(
         .binaryTarget(
             name: "grpc",
             url: "https://github.com/SerhanAksut/Firebase-iOS-Binary-SDK/releases/download/13.3.0/grpc.xcframework.zip",
-            checksum: "0000000000000000000000000000000000000000000000000000000000000000"
+            checksum: "50de8510e171ff82b25f927998f92099ad9bb252cd4ee39a69dae107d297f2cc"
         ),
         .binaryTarget(name: "grpcpp", path: "grpcpp.xcframework"),
         .binaryTarget(name: "GTMSessionFetcher", path: "GTMSessionFetcher.xcframework"),
