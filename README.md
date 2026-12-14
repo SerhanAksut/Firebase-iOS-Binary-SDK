@@ -48,7 +48,7 @@ If you're using a Package.swift file, add the dependency:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/SerhanAksut/Firebase-iOS-Binary-SDK", from: "13.2.0")
+    .package(url: "https://github.com/SerhanAksut/Firebase-iOS-Binary-SDK", from: "13.3.0")
 ],
 targets: [
     .target(

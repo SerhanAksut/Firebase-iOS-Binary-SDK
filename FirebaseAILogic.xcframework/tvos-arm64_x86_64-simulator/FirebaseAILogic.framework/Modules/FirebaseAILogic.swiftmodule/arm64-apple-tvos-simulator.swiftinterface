@@ -529,6 +529,7 @@ final public class LiveSession : Swift.Sendable {
   final public var responses: _Concurrency.AsyncThrowingStream<FirebaseAILogic.LiveServerMessage, any Swift.Error> {
     get
   }
+  @objc deinit
   final public func sendFunctionResponses(_ responses: [FirebaseAILogic.FunctionResponsePart]) async
   final public func sendAudioRealtime(_ audio: Foundation.Data) async
   final public func sendVideoRealtime(_ video: Foundation.Data, mimeType: Swift.String) async
@@ -541,7 +542,6 @@ final public class LiveSession : Swift.Sendable {
   #if compiler(>=5.3) && $NonescapableTypes
   final public func resumeSession(sessionResumption: FirebaseAILogic.SessionResumptionConfig? = nil) async throws
   #endif
-  @objc deinit
 }
 @available(watchOS, unavailable)
 public struct LiveSessionUnsupportedMessageError : Swift.Error, Swift.Sendable, Foundation.CustomNSError {

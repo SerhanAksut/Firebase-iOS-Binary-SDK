@@ -556,10 +556,14 @@ extension FirebaseAuth.AuthTokenResult : Foundation.NSSecureCoding {
   @available(swift 1000.0)
   @objc(credentialWithProviderID:accessToken:) public static func credential(withProviderID providerID: Swift.String, accessToken: Swift.String) -> FirebaseAuth.OAuthCredential
   public static func credential(providerID: FirebaseAuth.AuthProviderID, accessToken: Swift.String) -> FirebaseAuth.OAuthCredential
+  #if compiler(>=5.3) && $NonescapableTypes
   @available(swift 1000.0)
-  @objc(credentialWithProviderID:IDToken:rawNonce:accessToken:) public static func credential(withProviderID providerID: Swift.String, idToken: Swift.String, rawNonce: Swift.String, accessToken: Swift.String) -> FirebaseAuth.OAuthCredential
+  @objc(credentialWithProviderID:IDToken:rawNonce:accessToken:) public static func credential(withProviderID providerID: Swift.String, idToken: Swift.String, rawNonce: Swift.String?, accessToken: Swift.String?) -> FirebaseAuth.OAuthCredential
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @available(swift 1000.0)
-  @objc(credentialWithProviderID:IDToken:rawNonce:) public static func credential(withProviderID providerID: Swift.String, idToken: Swift.String, rawNonce: Swift.String) -> FirebaseAuth.OAuthCredential
+  @objc(credentialWithProviderID:IDToken:rawNonce:) public static func credential(withProviderID providerID: Swift.String, idToken: Swift.String, rawNonce: Swift.String?) -> FirebaseAuth.OAuthCredential
+  #endif
   #if compiler(>=5.3) && $NonescapableTypes
   public static func credential(providerID: FirebaseAuth.AuthProviderID, idToken: Swift.String, rawNonce: Swift.String, accessToken: Swift.String? = nil) -> FirebaseAuth.OAuthCredential
   #endif
